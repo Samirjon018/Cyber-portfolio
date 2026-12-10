@@ -7,6 +7,7 @@ import { ArrowDownRight, Radio, ShieldCheck, Sparkles } from "lucide-react";
 import DraggableLab from "@/components/DraggableLab";
 import LivePreviewRoom from "@/components/LivePreviewRoom";
 import GitHubTelemetryRoom from "@/components/GitHubTelemetryRoom";
+import CyberFooter from "@/components/CyberFooter";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -47,6 +48,9 @@ export default function CyberPortfolioHome() {
             </a>
             <a href="#github" className="transition hover:text-cyan-300">
               03.GITHUB
+            </a>
+            <a href="#contact" className="transition hover:text-cyan-300">
+              04.LINK
             </a>
           </nav>
 
@@ -103,6 +107,9 @@ export default function CyberPortfolioHome() {
 
       {/* Room 03: GitHub Live Telemetry */}
       <GitHubTelemetryRoom />
+
+      {/* Footer & Quick Contact */}
+      <CyberFooter />
     </div>
   );
 }
