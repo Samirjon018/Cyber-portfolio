@@ -1,0 +1,99 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowDownRight, Radio, ShieldCheck, Sparkles } from "lucide-react";
+import DraggableLab from "@/components/DraggableLab";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export default function CyberPortfolioHome() {
+  const rootRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      gsap.from(".hero-reveal", {
+        y: 28,
+        opacity: 0,
+        duration: 0.75,
+        stagger: 0.12,
+        ease: "power3.out",
+      });
+    }, rootRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <div ref={rootRef} className="min-h-screen bg-[#050811] text-slate-100">
+      {/* Top Cyber Nav */}
+      <header className="sticky top-0 z-50 border-b border-cyan-500/15 bg-[#050811]/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+          <div className="flex items-center gap-2.5 font-mono text-sm font-bold tracking-wider text-white">
+            <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
+            <span>SAMIRJON // OS v2.0</span>
+          </div>
+
+          <nav className="hidden items-center gap-6 font-mono text-xs text-slate-400 sm:flex">
+            <a href="#lab" className="transition hover:text-cyan-300">
+              01.LAB
+            </a>
+            <a href="#preview" className="transition hover:text-cyan-300">
+              02.PREVIEW
+            </a>
+            <a href="#github" className="transition hover:text-cyan-300">
+              03.GITHUB
+            </a>
+          </nav>
+
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
+            <Radio className="h-3 w-3 animate-pulse" />
+            <span>SYSTEM READY</span>
+          </div>
+        </div>
+      </header>
+
+      {/* Hero Command Center */}
+      <section className="cyber-grid relative overflow-hidden border-b border-white/10">
+        <div className="pointer-events-none absolute -top-24 left-1/2 h-80 w-[680px] -translate-x-1/2 rounded-full bg-cyan-500/15 blur-[120px]" />
+
+        <div className="mx-auto flex max-w-6xl flex-col items-start px-4 py-20 sm:py-28">
+          <div className="hero-reveal inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-xs text-cyan-300">
+            <Sparkles className="h-3.5 w-3.5" />
+            <span>INTERACTIVE CYBER PORTFOLIO // 2026</span>
+          </div>
+
+          <h1 className="hero-reveal mt-6 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
+            Samirjon Abdurakhimov —{" "}
+            <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-purple-400 bg-clip-text text-transparent">
+              Full-Stack &amp; Creative Dev
+            </span>
+          </h1>
+
+          <p className="hero-reveal mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
+            Oddiy statik rezyume o‘rniga interaktiv xonalar, sichqoncha bilan boshqariladigan GSAP
+            obyektlari, jonli GitHub telemetriyasi va real loyihalar sinov oynasi.
+          </p>
+
+          <div className="hero-reveal mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#lab"
+              className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"
+            >
+              <span>Laboratoriyaga kirish</span>
+              <ArrowDownRight className="h-4 w-4" />
+            </a>
+            <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900/70 px-4 py-3 font-mono text-xs text-slate-300">
+              <ShieldCheck className="h-4 w-4 text-emerald-400" />
+              <span>Next.js 16 • TypeScript • GSAP</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Room 01: Draggable Lab */}
+      <DraggableLab />
+    </div>
+  );
+}
