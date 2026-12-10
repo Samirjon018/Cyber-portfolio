@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, Radio, ShieldCheck, Sparkles } from "lucide-react";
+import ScrollProgressBar from "@/components/ScrollProgressBar";
 import DraggableLab from "@/components/DraggableLab";
 import LivePreviewRoom from "@/components/LivePreviewRoom";
 import GitHubTelemetryRoom from "@/components/GitHubTelemetryRoom";
@@ -31,6 +32,8 @@ export default function CyberPortfolioHome() {
 
   return (
     <div ref={rootRef} className="min-h-screen bg-[#050811] text-slate-100">
+      <ScrollProgressBar />
+
       {/* Top Cyber Nav */}
       <header className="sticky top-0 z-50 border-b border-cyan-500/15 bg-[#050811]/85 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
