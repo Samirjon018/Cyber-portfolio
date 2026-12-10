@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, Radio, ShieldCheck, Sparkles } from "lucide-react";
 import DraggableLab from "@/components/DraggableLab";
+import LivePreviewRoom from "@/components/LivePreviewRoom";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +20,7 @@ export default function CyberPortfolioHome() {
         duration: 0.75,
         stagger: 0.12,
         ease: "power3.out",
+        clearProps: "transform",
       });
     }, rootRef);
 
@@ -94,6 +96,9 @@ export default function CyberPortfolioHome() {
 
       {/* Room 01: Draggable Lab */}
       <DraggableLab />
+
+      {/* Room 02: Live Project Preview */}
+      <LivePreviewRoom />
     </div>
   );
 }
