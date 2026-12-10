@@ -8,8 +8,10 @@ import {
   FolderGit2,
   GitFork,
   RefreshCw,
+  Search,
   Star,
   Users,
+  X,
 } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -91,6 +93,7 @@ export default function GitHubTelemetryRoom() {
   const [profile, setProfile] = useState<GhUser>(FALLBACK_USER);
   const [repos, setRepos] = useState<GhRepo[]>(FALLBACK_REPOS);
   const [selectedLang, setSelectedLang] = useState<string>("ALL");
+  const [searchQuery, setSearchQuery] = useState<string>("");
   const [loading, setLoading] = useState<boolean>(true);
   const [liveMode, setLiveMode] = useState<boolean>(false);
 
@@ -168,9 +171,18 @@ export default function GitHubTelemetryRoom() {
   );
 
   const filteredRepos = useMemo(() => {
-    if (selectedLang === "ALL") return repos;
-    return repos.filter((r) => r.language === selectedLang);
-  }, [repos, selectedLang]);
+    const query = searchQuery.trim().toLowerCase();
+    return repos.filter((r) => {
+      const matchesLang = selectedLang === "ALL" || r.language === selectedLang;
+      if (!matchesLang) return false;
+      if (!query) return true;
+
+      const nameMatch = r.name.toLowerCase().includes(query);
+      const descMatch = (r.description ?? "").toLowerCase().includes(query);
+      const langMatch = (r.language ?? "").toLowerCase().includes(query);
+      return nameMatch || descMatch || langMatch;
+    });
+  }, [repos, selectedLang, searchQuery]);
 
   return (
     <section
@@ -238,74 +250,104 @@ export default function GitHubTelemetryRoom() {
         </div>
       </div>
 
-      {/* Language Filters */}
-      <div className="gh-anim-item mb-6 flex flex-wrap items-center gap-2">
-        {languages.map((lang) => {
-          const active = selectedLang === lang;
-          return (
+      {/* Search + Language Filters */}
+      <div className="gh-anim-item mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
+        <div className="relative w-full md:max-w-sm">
+          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Repo nomi yoki tavsifi bo'yicha qidirish..."
+            aria-label="Repozitoriyalar bo'yicha qidiruv"
+            className="w-full rounded-xl border border-white/15 bg-slate-950/85 py-2 pr-9 pl-10 font-mono text-xs text-white placeholder-slate-500 transition focus:border-cyan-400/60 focus:outline-none"
+          />
+          {searchQuery && (
             <button
-              key={lang}
               type="button"
-              onClick={() => setSelectedLang(lang)}
-              className={`rounded-full px-3.5 py-1 font-mono text-xs transition ${
-                active
-                  ? "bg-cyan-400 font-bold text-slate-950"
-                  : "border border-white/10 bg-slate-900/70 text-slate-300 hover:border-cyan-400/40"
-              }`}
+              onClick={() => setSearchQuery("")}
+              aria-label="Qidiruvni tozalash"
+              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-0.5 text-slate-400 transition hover:text-white"
             >
-              {lang}
+              <X className="h-3.5 w-3.5" />
             </button>
-          );
-        })}
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {languages.map((lang) => {
+            const active = selectedLang === lang;
+            return (
+              <button
+                key={lang}
+                type="button"
+                onClick={() => setSelectedLang(lang)}
+                className={`rounded-full px-3.5 py-1 font-mono text-xs transition ${
+                  active
+                    ? "bg-cyan-400 font-bold text-slate-950"
+                    : "border border-white/10 bg-slate-900/70 text-slate-300 hover:border-cyan-400/40"
+                }`}
+              >
+                {lang}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Repo Grid */}
-      <div className="grid gap-4 md:grid-cols-2">
-        {filteredRepos.map((repo) => (
-          <div
-            key={repo.id}
-            className="gh-anim-item flex flex-col justify-between rounded-2xl border border-white/10 bg-slate-950/80 p-5 transition hover:border-cyan-400/40"
-          >
-            <div>
-              <div className="flex items-start justify-between gap-3">
-                <h3 className="font-mono text-base font-bold text-cyan-300">
-                  {repo.name}
-                </h3>
-                <a
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-cyan-400/40 hover:text-white"
-                >
-                  <span>Repo</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
+      {filteredRepos.length === 0 ? (
+        <div className="gh-anim-item rounded-2xl border border-white/10 bg-slate-950/75 p-8 text-center font-mono text-xs text-slate-400">
+          Tanlangan filtr yoki kalit so‘z bo‘yicha repozitoriya topilmadi.
+        </div>
+      ) : (
+        <div className="grid gap-4 md:grid-cols-2">
+          {filteredRepos.map((repo) => (
+            <div
+              key={repo.id}
+              className="gh-anim-item flex flex-col justify-between rounded-2xl border border-white/10 bg-slate-950/80 p-5 transition hover:border-cyan-400/40"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-mono text-base font-bold text-cyan-300">
+                    {repo.name}
+                  </h3>
+                  <a
+                    href={repo.html_url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-slate-300 transition hover:border-cyan-400/40 hover:text-white"
+                  >
+                    <span>Repo</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+
+                <p className="mt-2 text-xs leading-relaxed text-slate-400">
+                  {repo.description || "Repository on GitHub (@Samirjon018)."}
+                </p>
               </div>
 
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                {repo.description || "Repository on GitHub (@Samirjon018)."}
-              </p>
-            </div>
-
-            <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-xs text-slate-400">
-              <span className="rounded-md bg-white/5 px-2 py-0.5 text-slate-200">
-                {repo.language || "Code"}
-              </span>
-
-              <div className="flex items-center gap-4">
-                <span className="inline-flex items-center gap-1">
-                  <Star className="h-3.5 w-3.5 text-amber-300" />
-                  {repo.stargazers_count}
+              <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-xs text-slate-400">
+                <span className="rounded-md bg-white/5 px-2 py-0.5 text-slate-200">
+                  {repo.language || "Code"}
                 </span>
-                <span className="inline-flex items-center gap-1">
-                  <GitFork className="h-3.5 w-3.5 text-purple-300" />
-                  {repo.forks_count}
-                </span>
+
+                <div className="flex items-center gap-4">
+                  <span className="inline-flex items-center gap-1">
+                    <Star className="h-3.5 w-3.5 text-amber-300" />
+                    {repo.stargazers_count}
+                  </span>
+                  <span className="inline-flex items-center gap-1">
+                    <GitFork className="h-3.5 w-3.5 text-purple-300" />
+                    {repo.forks_count}
+                  </span>
+                </div>
               </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   );
 }
