@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
+  ArrowUpDown,
   Clock,
   ExternalLink,
   FolderGit2,
@@ -36,6 +37,8 @@ interface GhRepo {
   updated_at: string;
   html_url: string;
 }
+
+type SortBy = "updated" | "stars";
 
 const FALLBACK_USER: GhUser = {
   login: "Samirjon018",
@@ -106,6 +109,7 @@ export default function GitHubTelemetryRoom() {
   const [repos, setRepos] = useState<GhRepo[]>(FALLBACK_REPOS);
   const [selectedLang, setSelectedLang] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [sortBy, setSortBy] = useState<SortBy>("updated");
   const [loading, setLoading] = useState<boolean>(true);
   const [liveMode, setLiveMode] = useState<boolean>(false);
 
@@ -184,7 +188,7 @@ export default function GitHubTelemetryRoom() {
 
   const filteredRepos = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
-    return repos.filter((r) => {
+    const matched = repos.filter((r) => {
       const matchesLang = selectedLang === "ALL" || r.language === selectedLang;
       if (!matchesLang) return false;
       if (!query) return true;
@@ -194,7 +198,18 @@ export default function GitHubTelemetryRoom() {
       const langMatch = (r.language ?? "").toLowerCase().includes(query);
       return nameMatch || descMatch || langMatch;
     });
-  }, [repos, selectedLang, searchQuery]);
+
+    return [...matched].sort((a, b) => {
+      if (sortBy === "stars") {
+        if (b.stargazers_count !== a.stargazers_count) {
+          return b.stargazers_count - a.stargazers_count;
+        }
+      }
+      const timeA = Date.parse(a.updated_at) || 0;
+      const timeB = Date.parse(b.updated_at) || 0;
+      return timeB - timeA;
+    });
+  }, [repos, selectedLang, searchQuery, sortBy]);
 
   return (
     <section
@@ -262,28 +277,59 @@ export default function GitHubTelemetryRoom() {
         </div>
       </div>
 
-      {/* Search + Language Filters */}
-      <div className="gh-anim-item mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-center">
-        <div className="relative w-full md:max-w-sm">
-          <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Repo nomi yoki tavsifi bo'yicha qidirish..."
-            aria-label="Repozitoriyalar bo'yicha qidiruv"
-            className="w-full rounded-xl border border-white/15 bg-slate-950/85 py-2 pr-9 pl-10 font-mono text-xs text-white placeholder-slate-500 transition focus:border-cyan-400/60 focus:outline-none"
-          />
-          {searchQuery && (
+      {/* Search + Sort + Language Filters */}
+      <div className="gh-anim-item mb-6 flex flex-col gap-4">
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+          <div className="relative w-full sm:max-w-sm">
+            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Repo nomi yoki tavsifi bo'yicha qidirish..."
+              aria-label="Repozitoriyalar bo'yicha qidiruv"
+              className="w-full rounded-xl border border-white/15 bg-slate-950/85 py-2 pr-9 pl-10 font-mono text-xs text-white placeholder-slate-500 transition focus:border-cyan-400/60 focus:outline-none"
+            />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                aria-label="Qidiruvni tozalash"
+                className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-0.5 text-slate-400 transition hover:text-white"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          <div className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-slate-950/80 p-1 font-mono text-xs">
+            <span className="inline-flex items-center gap-1 px-2 text-slate-400">
+              <ArrowUpDown className="h-3.5 w-3.5 text-cyan-400" />
+              <span>SORT:</span>
+            </span>
             <button
               type="button"
-              onClick={() => setSearchQuery("")}
-              aria-label="Qidiruvni tozalash"
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-md p-0.5 text-slate-400 transition hover:text-white"
+              onClick={() => setSortBy("updated")}
+              className={`rounded-lg px-3 py-1 transition ${
+                sortBy === "updated"
+                  ? "bg-cyan-400 font-bold text-slate-950"
+                  : "text-slate-300 hover:text-white"
+              }`}
             >
-              <X className="h-3.5 w-3.5" />
+              Updated
             </button>
-          )}
+            <button
+              type="button"
+              onClick={() => setSortBy("stars")}
+              className={`rounded-lg px-3 py-1 transition ${
+                sortBy === "stars"
+                  ? "bg-amber-300 font-bold text-slate-950"
+                  : "text-slate-300 hover:text-white"
+              }`}
+            >
+              Stars
+            </button>
+          </div>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
