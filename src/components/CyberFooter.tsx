@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
+  ArrowUp,
   Check,
   Code2,
   Copy,
@@ -26,6 +27,10 @@ export default function CyberFooter() {
     } catch {
       setCopied(false);
     }
+  };
+
+  const handleScrollTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   useEffect(() => {
@@ -123,9 +128,21 @@ export default function CyberFooter() {
           </div>
         </div>
 
-        <div className="footer-reveal mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 font-mono text-xs text-slate-500 sm:flex-row">
+        <div className="footer-reveal mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 font-mono text-xs text-slate-500 sm:flex-row">
           <span>© 2026 Samirjon Abdurakhimov • Cyber Portfolio v2</span>
-          <span>Built with Next.js • Tailwind • GSAP • GitHub API</span>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <span>Built with Next.js • Tailwind • GSAP • GitHub API</span>
+            <button
+              type="button"
+              onClick={handleScrollTop}
+              aria-label="Sahifa yuqorisiga qaytish"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-3.5 py-2 font-mono text-xs font-semibold text-cyan-300 shadow-[0_0_16px_rgba(34,211,238,0.18)] transition hover:border-cyan-300 hover:bg-cyan-400 hover:text-slate-950"
+            >
+              <ArrowUp className="h-3.5 w-3.5" />
+              <span>TOP</span>
+            </button>
+          </div>
         </div>
       </div>
     </footer>
