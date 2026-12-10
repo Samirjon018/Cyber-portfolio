@@ -5,10 +5,10 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   Check,
+  Code2,
   Copy,
-  Github,
-  Instagram,
-  Send,
+  Globe,
+  MessageCircle,
   Sparkles,
 } from "lucide-react";
 
@@ -79,7 +79,7 @@ export default function CyberFooter() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900 px-4 py-2.5 font-mono text-xs text-white transition hover:border-cyan-400/50 hover:text-cyan-300"
             >
-              <Github className="h-4 w-4 text-cyan-400" />
+              <Code2 className="h-4 w-4 text-cyan-400" />
               <span>@Samirjon018</span>
             </a>
 
@@ -89,7 +89,7 @@ export default function CyberFooter() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900 px-4 py-2.5 font-mono text-xs text-white transition hover:border-purple-400/50 hover:text-purple-300"
             >
-              <Instagram className="h-4 w-4 text-purple-400" />
+              <Globe className="h-4 w-4 text-purple-400" />
               <span>@s4mir.15</span>
             </a>
 
@@ -99,7 +99,7 @@ export default function CyberFooter() {
               rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900 px-4 py-2.5 font-mono text-xs text-white transition hover:border-emerald-400/50 hover:text-emerald-300"
             >
-              <Send className="h-4 w-4 text-emerald-400" />
+              <MessageCircle className="h-4 w-4 text-emerald-400" />
               <span>ＡＳ ϟ ＳＡＭＩＲ ࿐</span>
             </a>
 
