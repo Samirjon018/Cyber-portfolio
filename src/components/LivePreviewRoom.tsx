@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ExternalLink, Eye, Monitor, Sparkles, Terminal } from "lucide-react";
@@ -68,15 +68,59 @@ const PROJECTS: ProjectItem[] = [
       "Modulli backend arxitekturasi",
     ],
   },
+  {
+    id: "zenith-ff",
+    code: "PRJ.04",
+    name: "Zenith FF — Montage & Sensitivity Lab",
+    category: "Gaming & Hub",
+    summary:
+      "Free Fire montaj kliplari, kanal brendingi hamda sezgirlik (sensitivity) va DPI sozlamalarini tartiblash uchun mo‘ljallangan kiber-kontent markazi.",
+    stack: ["Next.js", "TypeScript", "GSAP", "Tailwind CSS"],
+    liveUrl: "https://github.com/Samirjon018",
+    accent: "from-amber-400/20 to-orange-500/10 border-amber-400/40 text-amber-300",
+    highlights: [
+      "Montaj kliplar va vizual uslublar katalogi",
+      "Qurilma bo‘yicha sezgirlik/DPI qaydlari",
+      "Dinamik kiber-animatsiyalar",
+    ],
+  },
 ];
 
 export default function LivePreviewRoom() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
   const [selectedId, setSelectedId] = useState<string>(PROJECTS[0].id);
   const [embedMode, setEmbedMode] = useState<"console" | "frame">("console");
 
-  const activeProject =
-    PROJECTS.find((item) => item.id === selectedId) ?? PROJECTS[0];
+  const categories = useMemo(() => {
+    const set = new Set<string>(["ALL"]);
+    PROJECTS.forEach((project) => set.add(project.category));
+    return Array.from(set);
+  }, []);
+
+  const filteredProjects = useMemo(() => {
+    if (selectedCategory === "ALL") return PROJECTS;
+    return PROJECTS.filter((project) => project.category === selectedCategory);
+  }, [selectedCategory]);
+
+  const activeProject = useMemo(() => {
+    return (
+      filteredProjects.find((item) => item.id === selectedId) ??
+      filteredProjects[0] ??
+      PROJECTS[0]
+    );
+  }, [filteredProjects, selectedId]);
+
+  const handleCategoryChange = (category: string) => {
+    setSelectedCategory(category);
+    const nextList =
+      category === "ALL"
+        ? PROJECTS
+        : PROJECTS.filter((item) => item.category === category);
+    if (nextList.length > 0) {
+      setSelectedId(nextList[0].id);
+    }
+  };
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -106,7 +150,7 @@ export default function LivePreviewRoom() {
       id="preview"
       className="mx-auto w-full max-w-6xl border-t border-white/10 px-4 py-16"
     >
-      <div className="preview-card-anim mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div className="preview-card-anim mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-purple-400">
             // ROOM 02 — LIVE PROJECT VIEWPORT
@@ -144,10 +188,31 @@ export default function LivePreviewRoom() {
         </div>
       </div>
 
+      {/* Category Filter Pills */}
+      <div className="preview-card-anim mb-7 flex flex-wrap items-center gap-2">
+        {categories.map((category) => {
+          const isActive = selectedCategory === category;
+          return (
+            <button
+              key={category}
+              type="button"
+              onClick={() => handleCategoryChange(category)}
+              className={`rounded-full px-3.5 py-1.5 font-mono text-xs transition ${
+                isActive
+                  ? "bg-purple-400 font-bold text-slate-950 shadow-[0_0_18px_rgba(192,132,252,0.28)]"
+                  : "border border-white/10 bg-slate-900/75 text-slate-300 hover:border-purple-400/40 hover:text-white"
+              }`}
+            >
+              {category}
+            </button>
+          );
+        })}
+      </div>
+
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Chap ustun: Loyihalar ro'yxati */}
         <div className="space-y-3 lg:col-span-5">
-          {PROJECTS.map((project) => {
+          {filteredProjects.map((project) => {
             const isSelected = project.id === activeProject.id;
             return (
               <button
@@ -160,7 +225,7 @@ export default function LivePreviewRoom() {
                     : "border-white/10 bg-slate-950/70 hover:border-white/25 hover:bg-slate-900/60"
                 }`}
               >
-                <div className="flex items-center justify-between font-mono text-[11px]">
+                <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
                   <span className="text-cyan-300">{project.code}</span>
                   <span className="rounded-md bg-white/5 px-2 py-0.5 text-slate-400">
                     {project.category}
@@ -181,10 +246,10 @@ export default function LivePreviewRoom() {
         <div className="preview-card-anim overflow-hidden rounded-3xl border border-cyan-500/25 bg-slate-950/90 neon-border lg:col-span-7">
           {/* Brauzer satri */}
           <div className="flex items-center justify-between border-b border-white/10 bg-slate-900/90 px-4 py-3">
-            <div className="flex items-center gap-2">
-              <span className="h-2.5 w-2.5 rounded-full bg-rose-400/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-300/80" />
-              <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
+            <div className="flex min-w-0 items-center gap-2">
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-rose-400/80" />
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-amber-300/80" />
+              <span className="h-2.5 w-2.5 shrink-0 rounded-full bg-emerald-400/80" />
               <span className="ml-2 truncate font-mono text-xs text-slate-400">
                 {activeProject.liveUrl}
               </span>
@@ -194,7 +259,7 @@ export default function LivePreviewRoom() {
               href={activeProject.liveUrl}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 font-mono text-[11px] text-cyan-300 transition hover:bg-cyan-400/20"
+              className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1 font-mono text-[11px] text-cyan-300 transition hover:bg-cyan-400/20"
             >
               <span>Open</span>
               <ExternalLink className="h-3 w-3" />
