@@ -92,6 +92,22 @@ const PROJECTS: ProjectItem[] = [
       "Dinamik kiber-animatsiyalar",
     ],
   },
+  {
+    id: "gsap-lamp-trade",
+    code: "PRJ.05",
+    name: "GSAP Draggable Lamp & Trading UI",
+    category: "Interactive Motion UI",
+    summary:
+      "Tortiladigan GSAP chiroq (Draggable lamp) mexanikasi bilan uyg‘unlashgan interaktiv kirish formasi va prototip treyding interfeysi.",
+    stack: ["JavaScript", "TypeScript", "GSAP Draggable", "CSS"],
+    liveUrl: "https://github.com/Samirjon018",
+    accent: "from-rose-400/20 to-pink-500/10 border-rose-400/40 text-rose-300",
+    highlights: [
+      "Sichqoncha va sensor bilan tortiladigan chiroq",
+      "Jonli yorug‘lik o‘tishi va forma holati",
+      "Prototip treyding paneli integratsiyasi",
+    ],
+  },
 ];
 
 export default function LivePreviewRoom() {
