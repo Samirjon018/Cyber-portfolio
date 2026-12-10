@@ -3,7 +3,8 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownRight, Radio, ShieldCheck, Sparkles } from "lucide-react";
+import { ArrowDownRight, Globe, Radio, ShieldCheck, Sparkles } from "lucide-react";
+import { useLanguage } from "@/components/LanguageProvider";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
 import CyberSectionScanline from "@/components/CyberSectionScanline";
 import DraggableLab from "@/components/DraggableLab";
@@ -13,8 +14,27 @@ import CyberFooter from "@/components/CyberFooter";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const HERO_COPY = {
+  uz: {
+    badge: "INTERACTIVE CYBER PORTFOLIO // 2026",
+    role: "Full-Stack & Creative Dev",
+    lead: "Oddiy statik rezyume o‘rniga interaktiv xonalar, sichqoncha bilan boshqariladigan GSAP obyektlari, jonli GitHub telemetriyasi va real loyihalar sinov oynasi.",
+    cta: "Laboratoriyaga kirish",
+    status: "SYSTEM READY",
+  },
+  en: {
+    badge: "INTERACTIVE CYBER PORTFOLIO // 2026",
+    role: "Full-Stack & Creative Dev",
+    lead: "An interactive cyber workspace featuring draggable GSAP cards, a live project preview room, real-time GitHub telemetry, and smooth motion.",
+    cta: "Enter the Lab",
+    status: "SYSTEM READY",
+  },
+} as const;
+
 export default function CyberPortfolioHome() {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const { locale, setLocale } = useLanguage();
+  const copy = HERO_COPY[locale];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -61,9 +81,42 @@ export default function CyberPortfolioHome() {
             </a>
           </nav>
 
-          <div className="hidden items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300 sm:inline-flex">
-            <Radio className="h-3 w-3 animate-pulse" />
-            <span>SYSTEM READY</span>
+          <div className="flex items-center gap-2">
+            {/* UZ / EN Switcher */}
+            <div
+              role="group"
+              aria-label="Language switcher"
+              className="inline-flex items-center rounded-xl border border-cyan-400/30 bg-slate-900/90 p-0.5 font-mono text-[11px]"
+            >
+              <Globe className="mx-1.5 h-3.5 w-3.5 text-cyan-400" />
+              <button
+                type="button"
+                onClick={() => setLocale("uz")}
+                className={`rounded-lg px-2 py-1 font-bold transition ${
+                  locale === "uz"
+                    ? "bg-cyan-400 text-slate-950"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                UZ
+              </button>
+              <button
+                type="button"
+                onClick={() => setLocale("en")}
+                className={`rounded-lg px-2 py-1 font-bold transition ${
+                  locale === "en"
+                    ? "bg-cyan-400 text-slate-950"
+                    : "text-slate-300 hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+            </div>
+
+            <div className="hidden items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300 sm:inline-flex">
+              <Radio className="h-3 w-3 animate-pulse" />
+              <span>{copy.status}</span>
+            </div>
           </div>
         </div>
 
@@ -91,19 +144,18 @@ export default function CyberPortfolioHome() {
         <div className="mx-auto flex max-w-6xl flex-col items-start px-4 py-20 sm:py-28">
           <div className="hero-reveal inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-xs text-cyan-300">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>INTERACTIVE CYBER PORTFOLIO // 2026</span>
+            <span>{copy.badge}</span>
           </div>
 
           <h1 className="hero-reveal mt-6 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl">
             Samirjon Abdurakhimov —{" "}
             <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-purple-400 bg-clip-text text-transparent">
-              Full-Stack &amp; Creative Dev
+              {copy.role}
             </span>
           </h1>
 
           <p className="hero-reveal mt-5 max-w-2xl text-base leading-relaxed text-slate-400 sm:text-lg">
-            Oddiy statik rezyume o‘rniga interaktiv xonalar, sichqoncha bilan boshqariladigan GSAP
-            obyektlari, jonli GitHub telemetriyasi va real loyihalar sinov oynasi.
+            {copy.lead}
           </p>
 
           <div className="hero-reveal mt-8 flex flex-wrap items-center gap-3">
@@ -111,7 +163,7 @@ export default function CyberPortfolioHome() {
               href="#lab"
               className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 text-sm font-bold text-slate-950 transition hover:bg-cyan-300"
             >
-              <span>Laboratoriyaga kirish</span>
+              <span>{copy.cta}</span>
               <ArrowDownRight className="h-4 w-4" />
             </a>
             <div className="inline-flex items-center gap-2 rounded-xl border border-white/15 bg-slate-900/70 px-4 py-3 font-mono text-xs text-slate-300">
