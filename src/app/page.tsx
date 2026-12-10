@@ -32,14 +32,17 @@ export default function CyberPortfolioHome() {
   return (
     <div ref={rootRef} className="min-h-screen bg-[#050811] text-slate-100">
       {/* Top Cyber Nav */}
-      <header className="sticky top-0 z-50 border-b border-cyan-500/15 bg-[#050811]/80 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-          <div className="flex items-center gap-2.5 font-mono text-sm font-bold tracking-wider text-white">
+      <header className="sticky top-0 z-50 border-b border-cyan-500/15 bg-[#050811]/85 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
+          <a
+            href="#"
+            className="flex shrink-0 items-center gap-2 font-mono text-xs font-bold tracking-wider text-white sm:text-sm"
+          >
             <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-cyan-400 shadow-[0_0_12px_#22d3ee]" />
             <span>SAMIRJON // OS v2.0</span>
-          </div>
+          </a>
 
-          <nav className="hidden items-center gap-6 font-mono text-xs text-slate-400 sm:flex">
+          <nav className="hidden items-center gap-6 font-mono text-xs text-slate-400 md:flex">
             <a href="#lab" className="transition hover:text-cyan-300">
               01.LAB
             </a>
@@ -54,10 +57,26 @@ export default function CyberPortfolioHome() {
             </a>
           </nav>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300">
+          <div className="hidden items-center gap-1.5 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 font-mono text-[11px] text-emerald-300 sm:inline-flex">
             <Radio className="h-3 w-3 animate-pulse" />
             <span>SYSTEM READY</span>
           </div>
+        </div>
+
+        {/* Mobile Quick Section Bar */}
+        <div className="flex items-center justify-around border-t border-white/5 bg-slate-950/70 px-2 py-1.5 font-mono text-[11px] text-slate-400 md:hidden">
+          <a href="#lab" className="rounded-md px-2 py-0.5 transition hover:bg-white/10 hover:text-cyan-300">
+            LAB
+          </a>
+          <a href="#preview" className="rounded-md px-2 py-0.5 transition hover:bg-white/10 hover:text-cyan-300">
+            PREVIEW
+          </a>
+          <a href="#github" className="rounded-md px-2 py-0.5 transition hover:bg-white/10 hover:text-cyan-300">
+            GITHUB
+          </a>
+          <a href="#contact" className="rounded-md px-2 py-0.5 transition hover:bg-white/10 hover:text-cyan-300">
+            LINK
+          </a>
         </div>
       </header>
 
