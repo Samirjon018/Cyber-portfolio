@@ -27,4 +27,21 @@ body {
 
 .neon-border {
   box-shadow: 0 0 24px rgba(34, 211, 238, 0.14), inset 0 0 12px rgba(34, 211, 238, 0.06);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.neon-border:hover {
+  box-shadow: 0 0 36px rgba(34, 211, 238, 0.26), 0 0 18px rgba(168, 85, 247, 0.14),
+    inset 0 0 16px rgba(34, 211, 238, 0.1);
+}
+
+.cyber-scanline-beam {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(34, 211, 238, 0.85) 35%,
+    rgba(168, 85, 247, 0.9) 65%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.75);
 }

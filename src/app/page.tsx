@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowDownRight, Radio, ShieldCheck, Sparkles } from "lucide-react";
 import ScrollProgressBar from "@/components/ScrollProgressBar";
+import CyberSectionScanline from "@/components/CyberSectionScanline";
 import DraggableLab from "@/components/DraggableLab";
 import LivePreviewRoom from "@/components/LivePreviewRoom";
 import GitHubTelemetryRoom from "@/components/GitHubTelemetryRoom";
@@ -122,15 +123,19 @@ export default function CyberPortfolioHome() {
       </section>
 
       {/* Room 01: Draggable Lab */}
+      <CyberSectionScanline label="SCAN // ROOM-01" />
       <DraggableLab />
 
       {/* Room 02: Live Project Preview */}
+      <CyberSectionScanline label="SCAN // ROOM-02" />
       <LivePreviewRoom />
 
       {/* Room 03: GitHub Live Telemetry */}
+      <CyberSectionScanline label="SCAN // ROOM-03" />
       <GitHubTelemetryRoom />
 
       {/* Footer & Quick Contact */}
+      <CyberSectionScanline label="SCAN // COMM-LINK" />
       <CyberFooter />
     </div>
   );
