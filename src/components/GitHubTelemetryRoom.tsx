@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
+  Clock,
   ExternalLink,
   FolderGit2,
   GitFork,
@@ -87,6 +88,17 @@ const FALLBACK_REPOS: GhRepo[] = [
     html_url: "https://github.com/Samirjon018",
   },
 ];
+
+function formatUpdatedDate(isoDate: string): string {
+  if (!isoDate) return "Noma'lum sana";
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return "Noma'lum sana";
+  return parsed.toLocaleDateString("uz-UZ", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
 
 export default function GitHubTelemetryRoom() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -328,10 +340,16 @@ export default function GitHubTelemetryRoom() {
                 </p>
               </div>
 
-              <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 font-mono text-xs text-slate-400">
-                <span className="rounded-md bg-white/5 px-2 py-0.5 text-slate-200">
-                  {repo.language || "Code"}
-                </span>
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-3 font-mono text-xs text-slate-400">
+                <div className="flex items-center gap-2.5">
+                  <span className="rounded-md bg-white/5 px-2 py-0.5 text-slate-200">
+                    {repo.language || "Code"}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[11px] text-slate-500">
+                    <Clock className="h-3 w-3 text-cyan-400/80" />
+                    <span>{formatUpdatedDate(repo.updated_at)}</span>
+                  </span>
+                </div>
 
                 <div className="flex items-center gap-4">
                   <span className="inline-flex items-center gap-1">
